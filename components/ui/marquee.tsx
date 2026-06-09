@@ -19,7 +19,7 @@ export function Marquee({
   return (
     <div className={`flex overflow-hidden border-y-2 border-ink ${tone}`}>
       <div
-        className={`flex shrink-0 items-center gap-6 whitespace-nowrap py-3 ${
+        className={`flex shrink-0 items-center gap-6 whitespace-nowrap py-3 [backface-visibility:hidden] [will-change:transform] ${
           fast ? "animate-marquee-fast" : "animate-marquee"
         }`}
       >

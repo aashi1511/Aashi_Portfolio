@@ -11,10 +11,25 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let frame = 0;
+    let previous = window.scrollY > 24;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const next = window.scrollY > 24;
+        if (next !== previous) {
+          previous = next;
+          setScrolled(next);
+        }
+        frame = 0;
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -26,7 +41,7 @@ export function Navbar() {
     >
       <nav
         className={cn(
-          "flex w-full max-w-6xl items-center justify-between rounded-full px-3 py-2.5 transition-all duration-500",
+          "flex w-full max-w-6xl items-center justify-between rounded-full px-3 py-2.5 transition-[background-color,border-color,box-shadow] duration-300",
           scrolled
             ? "border-2 border-ink bg-cream/90 backdrop-blur-md shadow-brut"
             : "border-2 border-transparent"

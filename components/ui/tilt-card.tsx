@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export function TiltCard({
@@ -14,19 +14,31 @@ export function TiltCard({
   intensity?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const bounds = useRef<DOMRect | null>(null);
+  const frame = useRef(0);
+  const reduceMotion = useReducedMotion();
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rx = useSpring(useTransform(my, [0, 1], [intensity, -intensity]), { stiffness: 200, damping: 18 });
   const ry = useSpring(useTransform(mx, [0, 1], [-intensity, intensity]), { stiffness: 200, damping: 18 });
 
-  function handleMove(e: React.MouseEvent<HTMLDivElement>) {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width);
-    my.set((e.clientY - r.top) / r.height);
+  function handleEnter() {
+    bounds.current = ref.current?.getBoundingClientRect() ?? null;
+  }
+  function handleMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (reduceMotion || e.pointerType === "touch" || !bounds.current) return;
+    const { clientX, clientY } = e;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const r = bounds.current;
+      if (!r) return;
+      mx.set((clientX - r.left) / r.width);
+      my.set((clientY - r.top) / r.height);
+    });
   }
   function reset() {
+    cancelAnimationFrame(frame.current);
+    bounds.current = null;
     mx.set(0.5);
     my.set(0.5);
   }
@@ -34,9 +46,10 @@ export function TiltCard({
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={reset}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+      onPointerEnter={handleEnter}
+      onPointerMove={handleMove}
+      onPointerLeave={reset}
+      style={reduceMotion ? undefined : { rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       className={cn("[transform-style:preserve-3d]", className)}
     >
       {children}

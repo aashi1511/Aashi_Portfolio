@@ -34,8 +34,8 @@ export function About() {
                   alt="Aashi Sharma"
                   width={560}
                   height={680}
+                  sizes="(max-width: 1023px) 100vw, 42vw"
                   className="h-auto w-full rounded-[1.6rem] object-cover"
-                  priority
                 />
               </div>
               <div className="absolute -right-3 top-6 rotate-[6deg] rounded-2xl border-2 border-ink bg-blush px-4 py-2 text-sm font-bold text-ink shadow-brut">

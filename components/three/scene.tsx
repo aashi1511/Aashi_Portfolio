@@ -178,6 +178,7 @@ export default function Scene({ compact = false, reducedMotion = false, active =
     <Canvas
       dpr={compact ? 1 : [1, 1.4]}
       frameloop={active ? "always" : "demand"}
+      performance={{ min: 0.6 }}
       camera={{ position: [0, 0.1, compact ? 6.5 : 6.2], fov: compact ? 49 : 45 }}
       gl={{ antialias: !compact, alpha: true, powerPreference: "high-performance" }}
     >

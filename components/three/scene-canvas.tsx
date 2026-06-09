@@ -31,6 +31,7 @@ export function SceneCanvas({ className }: { className?: string }) {
   const [isVisible, setIsVisible] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
   const compact = useMediaQuery("(max-width: 767px)");
+  const coarsePointer = useMediaQuery("(pointer: coarse)");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   useEffect(() => {
@@ -57,7 +58,7 @@ export function SceneCanvas({ className }: { className?: string }) {
       <Scene
         compact={compact}
         reducedMotion={reducedMotion}
-        active={isVisible && pageVisible && !reducedMotion}
+        active={isVisible && pageVisible && !reducedMotion && !coarsePointer}
       />
     </div>
   );

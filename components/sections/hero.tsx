@@ -23,7 +23,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-cream-card/80 px-4 py-2 text-xs font-semibold shadow-soft backdrop-blur-md"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-cream-card/90 px-4 py-2 text-xs font-semibold shadow-soft"
               >
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-60" />
@@ -64,7 +64,7 @@ export function Hero() {
                   View My Work
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </a>
-                <a href="#contact" className="pill-ghost backdrop-blur-md">
+                <a href="#contact" className="pill-ghost">
                   Get in touch
                 </a>
                 <div className="flex items-center gap-1.5">
@@ -79,7 +79,7 @@ export function Hero() {
                       aria-label={label}
                       target="_blank"
                       rel="noreferrer"
-                      className="arrow-circle bg-cream-card/70 backdrop-blur-md hover:bg-ink hover:text-cream"
+                      className="arrow-circle bg-cream-card/90 hover:bg-ink hover:text-cream"
                     >
                       <Icon size={18} />
                     </a>
@@ -98,7 +98,7 @@ export function Hero() {
           className="relative z-10 mx-auto mt-10 grid max-w-6xl grid-cols-2 gap-3 px-5 sm:grid-cols-4 sm:gap-4 sm:px-6"
         >
           {metrics.map((metric) => (
-            <div key={metric.label} className="card-brut bg-cream-card/75 p-4 shadow-soft backdrop-blur-md sm:p-5">
+            <div key={metric.label} className="card-brut bg-cream-card/90 p-4 shadow-soft sm:p-5">
               <div className="font-display text-3xl text-ink sm:text-4xl">
                 <Counter value={metric.value} suffix={metric.suffix} />
               </div>

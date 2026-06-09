@@ -1,5 +1,6 @@
 import { PaperBackground } from "@/components/ui/paper-background";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { LoadingCurtain } from "@/components/ui/loading-curtain";
 import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
@@ -14,6 +15,7 @@ import { Contact, Footer } from "@/components/sections/contact";
 export default function Home() {
   return (
     <>
+      <LoadingCurtain />
       <PaperBackground />
       <ScrollProgress />
       <Navbar />
